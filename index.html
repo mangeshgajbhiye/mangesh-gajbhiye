@@ -440,6 +440,23 @@
       [x-cloak] {
         display: none !important;
       }
+
+      #dynamic-role {
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      #dynamic-role.fade-out {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #dynamic-role {
+          transition: none;
+        }
+      }
     </style>
   </head>
 
@@ -755,7 +772,14 @@
               >
                 I'm <span class="text-accent">Mangesh Gajbhiye</span>
                 <br />
-                <span class="text-zinc-700 dark:text-zinc-300">
+                <!-- <span class="text-zinc-700 dark:text-zinc-300">
+                  AI Platform Engineer
+                </span> -->
+                <span
+                  id="dynamic-role"
+                  class="text-zinc-700 dark:text-zinc-300 inline-block"
+                  aria-live="polite"
+                >
                   AI Platform Engineer
                 </span>
               </h1>
@@ -2808,6 +2832,34 @@
           },
         };
       }
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const roleElement = document.getElementById("dynamic-role");
+
+        if (!roleElement) return;
+
+        const roles = [
+          "AI Platform Engineer",
+          "AI Infrastructure Engineer",
+          "Cloud Infrastructure Engineer",
+          "Platform DevOps Engineer",
+        ];
+
+        let currentIndex = 0;
+
+        setInterval(() => {
+          roleElement.classList.add("fade-out");
+
+          setTimeout(() => {
+            currentIndex = (currentIndex + 1) % roles.length;
+
+            roleElement.textContent = roles[currentIndex];
+
+            roleElement.classList.remove("fade-out");
+          }, 350);
+        }, 2500);
+      });
     </script>
   </body>
 </html>
